@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.DS_Store
+.cursor/
+
+# Сгенерированные сертификаты (структура папки — через .gitkeep)
+output/*.pdf

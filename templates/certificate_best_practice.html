@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', 'DejaVu Sans', Arial, sans-serif;
+      background: #ffffff;
+      width: 297mm;
+      height: 210mm;
+      overflow: hidden;
+    }
+
+    .page {
+      width: 297mm;
+      height: 210mm;
+      display: flex;
+      position: relative;
+      background: #ffffff;
+    }
+
+    /* Левая тёмная панель */
+    .sidebar {
+      width: 72mm;
+      background: #0B1D3A;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14mm 8mm;
+      position: relative;
+    }
+
+    .sidebar-accent {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 4mm;
+      background: #1ECAD3;
+    }
+
+    .brand-title {
+      color: #ffffff;
+      font-size: 18pt;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      color: #1ECAD3;
+      font-size: 7.5pt;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 3mm;
+    }
+
+    .sidebar-divider {
+      width: 40mm;
+      height: 0.5mm;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .sidebar-meta {
+      text-align: center;
+    }
+
+    .sidebar-meta-label {
+      color: rgba(255,255,255,0.5);
+      font-size: 6.5pt;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 2mm;
+    }
+
+    .sidebar-meta-value {
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .cert-number {
+      color: #1ECAD3;
+      font-size: 7pt;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* Правая основная часть */
+    .main {
+      flex: 1;
+      padding: 14mm 14mm 10mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .main-accent-line {
+      position: absolute;
+      top: 0; right: 0;
+      width: 3mm;
+      height: 100%;
+      background: linear-gradient(to bottom, #1ECAD3 0%, #0B1D3A 100%);
+    }
+
+    .cert-label {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #1ECAD3;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 2mm;
+    }
+
+    .cert-heading {
+      font-size: 22pt;
+      font-weight: 900;
+      color: #0B1D3A;
+      line-height: 1.1;
+      margin-bottom: 5mm;
+      word-break: break-word;
+    }
+
+    .awarded-text {
+      font-size: 9pt;
+      color: #555;
+      font-weight: 300;
+      margin-bottom: 3mm;
+      line-height: 1.5;
+    }
+
+    .recipient-name {
+      font-size: 20pt;
+      font-weight: 700;
+      color: #0B1D3A;
+      border-bottom: 0.5mm solid #1ECAD3;
+      padding-bottom: 2mm;
+      margin-bottom: 5mm;
+      word-break: break-word;
+    }
+
+    .program-block {
+      background: #f4f7fb;
+      border-left: 2mm solid #1ECAD3;
+      padding: 3mm 5mm;
+      margin-bottom: 6mm;
+    }
+
+    .program-label {
+      font-size: 6.5pt;
+      color: #888;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5mm;
+    }
+
+    .program-name {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #0B1D3A;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+      margin-bottom: 6mm;
+    }
+
+    .detail-item {}
+
+    .detail-label {
+      font-size: 6pt;
+      color: #888;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1mm;
+    }
+
+    .detail-value {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0B1D3A;
+      word-break: break-word;
+    }
+
+    .detail-value.grade-excellent { color: #1ECAD3; }
+    .detail-value.grade-good { color: #0B1D3A; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 0.3mm solid #e0e0e0;
+      padding-top: 4mm;
+    }
+
+    .signature-block {}
+
+    .signature-line {
+      width: 45mm;
+      height: 0.3mm;
+      background: #0B1D3A;
+      margin-bottom: 1.5mm;
+    }
+
+    .signature-name {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #0B1D3A;
+    }
+
+    .signature-title {
+      font-size: 6.5pt;
+      color: #888;
+    }
+
+    .qr-placeholder {
+      width: 18mm;
+      height: 18mm;
+      border: 0.5mm solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-label {
+      font-size: 5pt;
+      color: #bbb;
+      text-align: center;
+    }
+
+    .issue-block {
+      text-align: right;
+    }
+
+    .issue-label {
+      font-size: 6.5pt;
+      color: #888;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .issue-date {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0B1D3A;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ЛЕВАЯ ПАНЕЛЬ -->
+  <div class="sidebar">
+    <div class="sidebar-accent"></div>
+
+    <div>
+      <div class="brand-title">BEST<br>PRACTICE</div>
+      <div class="brand-subtitle">Safety · AI · Pedagogy</div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-meta">
+      <div class="sidebar-meta-label">Должность</div>
+      <div class="sidebar-meta-value">{{ position }}</div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-meta">
+      <div class="sidebar-meta-label">Организация</div>
+      <div class="sidebar-meta-value">{{ company }}</div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-meta">
+      <div class="sidebar-meta-label">Объём</div>
+      <div class="sidebar-meta-value">{{ hours }} ак. часов</div>
+    </div>
+
+    <div class="cert-number">№ {{ cert_number }}</div>
+  </div>
+
+  <!-- ОСНОВНАЯ ЧАСТЬ -->
+  <div class="main">
+    <div class="main-accent-line"></div>
+
+    <div>
+      <div class="cert-label">Сертификат об обучении</div>
+      <div class="cert-heading">Подтверждает<br>прохождение курса</div>
+
+      <div class="awarded-text">Настоящим удостоверяется, что</div>
+      <div class="recipient-name">{{ full_name }}</div>
+
+      <div class="program-block">
+        <div class="program-label">Программа обучения</div>
+        <div class="program-name">{{ program }}</div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <div class="detail-label">Начало</div>
+          <div class="detail-value">{{ date_start }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Окончание</div>
+          <div class="detail-value">{{ date_end }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Оценка</div>
+          <div class="detail-value grade-excellent">{{ grade }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Тренер</div>
+          <div class="detail-value">{{ trainer }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="signature-block">
+        <div class="signature-line"></div>
+        <div class="signature-name">{{ trainer }}</div>
+        <div class="signature-title">Ведущий тренер, Best Practice</div>
+      </div>
+
+      <div class="issue-block">
+        <div class="issue-label">Дата выдачи</div>
+        <div class="issue-date">{{ issue_date }}</div>
+      </div>
+
+      <div class="qr-placeholder">
+        <div class="qr-label">QR<br>верификация</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
